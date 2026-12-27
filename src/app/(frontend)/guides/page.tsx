@@ -9,6 +9,11 @@ export const metadata = {
 
 const GUIDES = [
   {
+    href: '/guides/garmin-drive-52-map-update',
+    title: 'Garmin Drive 52 Map Update',
+    desc: 'Model-specific Garmin Express steps, mini-USB cable rules, microSD storage limits, slow-download fixes, and what discontinued really means.',
+  },
+  {
     href: '/guides/offline-gps-navigation',
     title: 'Offline GPS Navigation',
     desc: 'What works without cell service, what quietly stops, phone offline maps vs dedicated GPS, and the setup to test before a remote road trip.',

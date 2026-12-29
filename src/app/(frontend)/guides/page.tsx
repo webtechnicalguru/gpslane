@@ -9,6 +9,11 @@ export const metadata = {
 
 const GUIDES = [
   {
+    href: '/guides/garmin-drivesmart-65-map-update',
+    title: 'Garmin DriveSmart 65 Map Update',
+    desc: 'Model-specific Wi-Fi and Garmin Express steps, mini-USB rules, the 32 GB microSD ceiling, network fixes, and honest limits.',
+  },
+  {
     href: '/guides/garmin-drivesmart-66-map-update',
     title: 'Garmin DriveSmart 66 Map Update',
     desc: 'Model-specific Wi-Fi and Garmin Express steps, microSD rules, network requirements, missing-map fixes, and honest limits.',

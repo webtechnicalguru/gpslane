@@ -7,8 +7,8 @@ export const metadata = {
 
 const SECTIONS: [string, string[]][] = [
   ['1. Who We Are', [
-    'GPS Lane is an independent GPS navigation brand providing GPS devices and map update services to customers in the United States and Canada.',
-    'Registered address: 202 Main Street, Wasco, Oregon 97065. Contact: info@gpslane.com · +1 (844) 966-7866',
+    'GPS Lane is an independent GPS navigation brand operated by Hexkey Infotech Private Limited, a private limited company registered in India, providing GPS devices and map update services to customers in the United States and Canada.',
+    'Legal operator: Hexkey Infotech Private Limited · CIN: U72900PB2019PTC049013 · Registered office: House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India. Contact: info@gpslane.com · +1 (844) 966-7866',
   ]],
   ['2. Information We Collect', [
     'Personal Information: full name, email address, phone number, shipping and billing address, GPS model or device details (when requesting map updates).',
@@ -47,7 +47,7 @@ const SECTIONS: [string, string[]][] = [
     'We take appropriate technical and organizational measures to safeguard your personal data: SSL encryption, regular security scans, secure hosting infrastructure, and limited internal access to sensitive data. No online system is 100% immune from risks.',
   ]],
   ['11. International Data Transfer', [
-    'As GPS Lane operates from the United States and serves customers in the U.S. and Canada, your information may be processed internationally. We ensure all cross-border data transfers comply with applicable privacy regulations and are handled securely.',
+    'GPS Lane is operated by a company registered in India and serves customers in the U.S. and Canada. Your information may be processed in India and in other countries where our service providers operate. We ensure cross-border data transfers are handled securely and in accordance with applicable privacy regulations.',
   ]],
   ['11a. California Residents — CCPA Rights', [
     'If you are a California resident, the California Consumer Privacy Act (CCPA) gives you the right to: know what personal information we collect and how it is used; request a copy of the personal information we hold about you; request deletion of your personal information (subject to order-record retention obligations); and opt out of the sale of personal information.',
@@ -79,8 +79,8 @@ export default function PrivacyPage() {
       ))}
       <div className="notice">
         <strong>📞 Contact Us:</strong> Email <a href="mailto:info@gpslane.com">info@gpslane.com</a> ·
-        Toll-Free (USA &amp; Canada) <strong>+1 (844) 966-7866</strong> · Mailing Address: C201-202,
-        202 Main Street, Wasco, Oregon 97065
+        Toll-Free (USA &amp; Canada) <strong>+1 (844) 966-7866</strong> · Registered Office: Hexkey Infotech Private Limited,
+        House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India
       </div>
     </div>
   )

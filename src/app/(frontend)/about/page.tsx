@@ -3,7 +3,7 @@ import Link from 'next/link'
 export const metadata = {
   alternates: { canonical: '/about' },
   title: 'About GPS Lane | GPS Navigation Brand USA & Canada',
-  description: 'Learn about GPS Lane — an independent GPS navigation brand based in Wasco, Oregon, providing affordable GPS devices, professional map updates and trusted support for USA and Canada drivers.',
+  description: 'Learn about GPS Lane — an independent GPS navigation brand operated by Hexkey Infotech Private Limited, providing affordable GPS devices, professional map updates and trusted support for USA and Canada drivers.',
   keywords: 'GPS Lane, GPS navigation, GPS devices USA Canada, map update service, about GPS Lane',
 }
 
@@ -30,15 +30,15 @@ export default function AboutPage() {
       <div className="service-visual" style={{ backgroundImage: 'url(/api/media/file/img-90.jpg)', margin: '1.5rem 0' }}>
         <div className="overlay">
           <strong style={{ fontSize: '1.05rem' }}>Real People. Real Support. Real Navigation.</strong>
-          <p style={{ margin: '0.3rem 0 0', fontSize: '0.88rem', opacity: 0.9 }}>Wasco, Oregon — serving drivers across the USA &amp; Canada.</p>
+          <p style={{ margin: '0.3rem 0 0', fontSize: '0.88rem', opacity: 0.9 }}>Online-first support — serving drivers across the USA &amp; Canada.</p>
         </div>
       </div>
 
       <h2>Who We Are?</h2>
       <p>
-        GPS Lane is an independent GPS navigation brand owned and operated by a registered company
-        based in <strong>Wasco, Oregon, USA</strong>. We serve customers in the <strong>USA and
-        Canada</strong> by providing:
+        GPS Lane is an independent GPS navigation brand operated by <strong>Hexkey Infotech Private
+        Limited</strong>, a private limited company registered in India. We serve customers in the{' '}
+        <strong>USA and Canada</strong> by providing:
       </p>
       <ul className="check-list muted">
         <li>Affordable <strong>GPS navigation devices</strong></li>
@@ -47,7 +47,9 @@ export default function AboutPage() {
       </ul>
       <p className="muted">
         Our business model is simple — we source quality GPS units from verified suppliers and
-        provide full customer service under the <strong>GPS Lane</strong> brand.
+        provide full customer service under the <strong>GPS Lane</strong> brand. Registered office:
+        House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India. GPS Lane is
+        an online store and does not operate a walk-in retail location.
       </p>
 
       <h2>Our Mission</h2>

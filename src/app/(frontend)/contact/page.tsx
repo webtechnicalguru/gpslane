@@ -24,8 +24,8 @@ export default function ContactPage() {
             <p className="muted" style={{ marginBottom: 0, fontSize: '0.9rem' }}>💬 Live chat: tap the green widget at the bottom-right of any page.</p>
           </div>
           <div className="card" style={{ padding: '1.6rem' }}>
-            <h3 style={{ marginTop: 0 }}>📍 Mailing Address</h3>
-            <p className="muted" style={{ marginBottom: 0 }}>202 Main Street, Wasco, Oregon 97065</p>
+            <h3 style={{ marginTop: 0 }}>📍 Legal Operator &amp; Registered Office</h3>
+            <p className="muted" style={{ marginBottom: 0 }}>Hexkey Infotech Private Limited<br />CIN: U72900PB2019PTC049013<br />House No 1001, Phase 4, Sector 59<br />S.A.S. Nagar, Mohali, Punjab 160059, India<br /><span style={{ fontSize: '0.86rem' }}>Online-only store — no walk-in sales or pickups.</span></p>
           </div>
           <div className="card" style={{ padding: '1.6rem' }}>
             <h3 style={{ marginTop: 0 }}>🕐 Working Hours</h3>

@@ -48,9 +48,10 @@ export default async function HomePage() {
   const jsonLd = [
     {
       '@context': 'https://schema.org', '@type': 'Organization',
-      name: 'GPS Lane', url: site, logo: `${site}/logo-gpslane.png`,
+      name: 'GPS Lane', legalName: 'Hexkey Infotech Private Limited', url: site, logo: `${site}/logo-gpslane.png`,
       telephone: '+1-844-966-7866', email: 'info@gpslane.com',
-      address: { '@type': 'PostalAddress', streetAddress: '202 Main Street', addressLocality: 'Wasco', addressRegion: 'OR', postalCode: '97065', addressCountry: 'US' },
+      identifier: { '@type': 'PropertyValue', name: 'Corporate Identification Number', value: 'U72900PB2019PTC049013' },
+      address: { '@type': 'PostalAddress', streetAddress: 'House No 1001, Phase 4, Sector 59', addressLocality: 'S.A.S. Nagar, Mohali', addressRegion: 'Punjab', postalCode: '160059', addressCountry: 'IN' },
     },
     {
       '@context': 'https://schema.org', '@type': 'WebSite',
@@ -58,13 +59,12 @@ export default async function HomePage() {
       potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${site}/shop?q={search_term_string}` }, 'query-input': 'required name=search_term_string' },
     },
     {
-      '@context': 'https://schema.org', '@type': 'Store',
-      name: 'GPS Lane', url: site, image: `${site}/logo-gpslane.png`,
+      '@context': 'https://schema.org', '@type': 'OnlineStore',
+      name: 'GPS Lane', legalName: 'Hexkey Infotech Private Limited', url: site, image: `${site}/logo-gpslane.png`,
       telephone: '+1-844-966-7866', email: 'info@gpslane.com',
+      identifier: { '@type': 'PropertyValue', name: 'Corporate Identification Number', value: 'U72900PB2019PTC049013' },
       priceRange: '$',
-      address: { '@type': 'PostalAddress', streetAddress: '202 Main Street', addressLocality: 'Wasco', addressRegion: 'OR', postalCode: '97065', addressCountry: 'US' },
-      geo: { '@type': 'GeoCoordinates', latitude: 45.5929, longitude: -121.1370 },
-      openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '19:00' },
+      address: { '@type': 'PostalAddress', streetAddress: 'House No 1001, Phase 4, Sector 59', addressLocality: 'S.A.S. Nagar, Mohali', addressRegion: 'Punjab', postalCode: '160059', addressCountry: 'IN' },
       areaServed: ['United States', 'Canada'],
       sameAs: [],
     },

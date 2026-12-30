@@ -7,8 +7,8 @@ export const metadata = {
 
 const SECTIONS: [string, string[]][] = [
   ['1. About GPS Lane', [
-    'GPS Lane ("we", "our", "us") is an independent GPS navigation brand based in Wasco, Oregon, USA, offering GPS devices and map update services for customers in the United States and Canada.',
-    'Company Address: 202 Main Street, Wasco, Oregon 97065 · Email: info@gpslane.com · Phone: +1 (844) 966-7866',
+    'GPS Lane ("we", "our", "us") is an independent GPS navigation brand operated by Hexkey Infotech Private Limited, a private limited company registered in India, offering GPS devices and map update services for customers in the United States and Canada.',
+    'Legal Operator: Hexkey Infotech Private Limited · CIN: U72900PB2019PTC049013 · Registered Office: House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India · Email: info@gpslane.com · Phone: +1 (844) 966-7866',
   ]],
   ['2. Use of This Website', [
     'By using GPS Lane.com, you agree to use the website lawfully and responsibly. You agree not to engage in fraudulent, harmful, or unlawful activities; attempt to access restricted areas or interfere with website security; or copy, modify, or distribute any content without written permission.',
@@ -36,7 +36,7 @@ const SECTIONS: [string, string[]][] = [
     'This service does not include resale or distribution of copyrighted software from third-party GPS manufacturers. GPS Lane only provides installation service and guidance.',
   ]],
   ['8. Intellectual Property Rights', [
-    'All content on GPS Lane.com, including text, images, graphics, videos, and website design, is owned by or licensed to GPS Lane. You may not reproduce, republish, or distribute any content without written permission. The GPS Lane name and logo are trademarks of our company.',
+    'All content on GPS Lane.com, including text, images, graphics, videos, and website design, is owned by or licensed to GPS Lane. You may not reproduce, republish, or distribute any content without written permission. The GPS Lane name and logo are brand assets of the operating company.',
   ]],
   ['9. Privacy & Data Protection', [
     'Your privacy is important to us. All personal information collected during your visit or purchase is handled in accordance with our Privacy Policy. GPS Lane does not sell or share personal data with third parties except for order processing (PayPal, shipping partners). Our website uses SSL encryption and secure hosting.',
@@ -46,10 +46,10 @@ const SECTIONS: [string, string[]][] = [
     'By purchasing from GPS Lane.com, you acknowledge that we provide assistance and products "as available," without any implied warranties.',
   ]],
   ['11. Governing Law', [
-    'These Terms & Conditions are governed by and interpreted in accordance with the laws of the State of Oregon, USA. Any disputes arising from these terms will fall under the exclusive jurisdiction of the courts in Wasco, Oregon, USA. However, GPS Lane remains committed to resolving all customer issues through fair communication before any formal proceedings.',
+    'These Terms & Conditions are governed by and interpreted in accordance with the laws of India. Any disputes arising from these terms will fall under the jurisdiction of the courts in Mohali, Punjab, India, without prejudice to non-waivable consumer rights. However, GPS Lane remains committed to resolving all customer issues through fair communication before any formal proceedings.',
   ]],
   ['12. Contact Information', [
-    'Email: info@gpslane.com · Toll-Free (USA & Canada): +1 (844) 966-7866 · Address: 202 Main Street, Wasco, Oregon 97065',
+    'Email: info@gpslane.com · Toll-Free (USA & Canada): +1 (844) 966-7866 · Registered Office: House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India',
   ]],
   ['13. Updates to These Terms', [
     'GPS Lane reserves the right to modify or update these Terms & Conditions at any time without prior notice. Changes take effect immediately upon posting to this page. We encourage you to review this page periodically.',

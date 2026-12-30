@@ -57,7 +57,7 @@ export default function SiteFooter() {
             <div><span>📞</span><a href="tel:+18449667866" className="tel-link">+1 (844) 966-7866</a><small>Toll-free USA &amp; Canada</small></div>
             <div><span>📧</span><a href="mailto:info@gpslane.com">info@gpslane.com</a><small>Reply within 24h</small></div>
             <div><span>💬</span><span>Live chat on every page</span><small>Green widget, bottom-right</small></div>
-            <div><span>📍</span><span>202 Main Street</span><small>Wasco, OR 97065</small></div>
+            <div><span>📍</span><span>Operated by Hexkey Infotech Private Limited</span><small>House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</small></div>
             <div><span>🕐</span><span>Mon–Sat: 9 AM – 7 PM PT</span><small>Sunday closed</small></div>
           </div>
         </div>
@@ -70,11 +70,11 @@ export default function SiteFooter() {
       </div>
       <div className="container footer-bottom">
         <p className="muted footer-disclaimer">
-          GPS Lane is an independent GPS navigation service provider and is not affiliated with
+          GPS Lane is an independent GPS navigation service provider operated by Hexkey Infotech Private Limited (CIN: U72900PB2019PTC049013) and is not affiliated with
           Garmin, TomTom, Magellan, or any other OEM brand. Map update assistance is guidance
           and support only — not resale of proprietary software.
         </p>
-        <p className="muted footer-copy">© {new Date().getFullYear()} GPS Lane. All rights reserved.</p>
+        <p className="muted footer-copy">© {new Date().getFullYear()} GPS Lane / Hexkey Infotech Private Limited. All rights reserved.</p>
       </div>
     </footer>
   )

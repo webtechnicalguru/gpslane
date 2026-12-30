@@ -148,12 +148,13 @@ async function main() {
     const freightList = Array.isArray(freightRes?.data)
       ? freightRes.data
       : (freightRes?.data?.logisticPriceList ?? freightRes?.data?.resultList ?? [])
+    const freightPrice = (f: any) => Math.max(Number(f.logisticPrice ?? 0) || 0, Number(f.totalPostageFee ?? 0) || 0)
     const validFreight = (Array.isArray(freightList) ? freightList : [])
       .filter((f: any) => {
         const rawPrice = f.logisticPrice ?? f.totalPostageFee
-        return (f.logisticName ?? f.logisticsName) && rawPrice !== undefined && rawPrice !== null && rawPrice !== '' && Number(rawPrice) >= 0 && !f.error
+        return (f.logisticName ?? f.logisticsName) && rawPrice !== undefined && rawPrice !== null && rawPrice !== '' && freightPrice(f) >= 0 && !f.error
       })
-      .sort((a: any, b: any) => Number(a.logisticPrice ?? a.totalPostageFee) - Number(b.logisticPrice ?? b.totalPostageFee))
+      .sort((a: any, b: any) => freightPrice(a) - freightPrice(b))
     const preferred = cjItems[0].logisticName
     const selected = validFreight.find((f: any) => (f.logisticName ?? f.logisticsName) === preferred) ?? validFreight[0]
     logisticName = selected?.logisticName ?? selected?.logisticsName ?? preferred
@@ -162,7 +163,7 @@ async function main() {
       process.exit(1)
     }
     if (selected) {
-      console.log(`CJ route ${fromCountryCode}->${dest}: ${logisticName} ($${Number(selected.logisticPrice ?? selected.totalPostageFee).toFixed(2)}, ${selected.logisticAging ?? selected.aging ?? 'eta unknown'} days)`)
+      console.log(`CJ route ${fromCountryCode}->${dest}: ${logisticName} ($${freightPrice(selected).toFixed(2)}, ${selected.logisticAging ?? selected.aging ?? 'eta unknown'} days)`)
     } else {
       console.log(`CJ route ${fromCountryCode}->${dest}: fallback stored service ${logisticName}`)
     }

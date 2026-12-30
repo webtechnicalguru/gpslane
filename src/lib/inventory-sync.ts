@@ -57,7 +57,10 @@ export async function syncInventory({ payload }: { payload: Payload }) {
         const total = (pd?.variantlist ?? []).reduce((n: number, v: any) => n + (v.inventory_quantity ?? v.inventory ?? 0), 0) || null
         return total == null ? null : { total }
       }
-    } catch {
+    } catch (error) {
+      if (/no data/i.test(error instanceof Error ? error.message : String(error))) {
+        return { total: 0 }
+      }
       return null
     }
     return null

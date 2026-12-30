@@ -31,7 +31,7 @@ export async function syncInventory({ payload }: { payload: Payload }) {
     where: { status: { equals: 'published' } },
   })
   const token = await cjToken()
-  const results = { checked: 0, oos: 0, skipped: 0, supplierRowsUpdated: 0 }
+  const results = { checked: 0, oos: 0, skipped: 0, supplierRowsUpdated: 0, highPriceBlocked: 0 }
   const lookupStock = async (p: any): Promise<StockLookup | null> => {
     try {
       if (p.cjProductId && token) {
@@ -99,8 +99,12 @@ export async function syncInventory({ payload }: { payload: Payload }) {
           results.supplierRowsUpdated++
         }
       }
-      if (stock.total <= 0) {
-        for (const v of variants.docs as any[]) {
+      for (const v of variants.docs as any[]) {
+        const usdPrice = (v.prices ?? []).find((x: any) => x.currency === 'usd')?.priceCents ?? 0
+        const usAvailability = (v.availability ?? []).find((a: any) => a.country === 'US')
+        const highPriceBlocked = usdPrice + (usAvailability?.shippingCostCents ?? 0) >= 10000
+        if (highPriceBlocked) results.highPriceBlocked++
+        if (stock.total <= 0 || highPriceBlocked) {
           if (!(v.availability ?? []).every((a: any) => a.available === false)) {
             const av = (v.availability ?? []).map((a: any) => ({ ...a, available: false }))
             await payload.update({ collection: 'product-variants', id: v.id, data: { availability: av } as any })

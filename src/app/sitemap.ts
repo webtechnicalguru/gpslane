@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/guides/garmin-express-not-recognizing-device', '/guides/garmin-nuvi-map-update',
     '/guides/offline-gps-navigation', '/guides/garmin-drive-52-map-update',
     '/guides/garmin-drivesmart-66-map-update', '/guides/garmin-drivesmart-65-map-update',
+    '/guides/tomtom-map-update-failed',
     '/map-updates', '/map-updates/request', '/map-updates/eligibility',
     '/how-to-update-gps-maps-diy-guide',
   ].map((p) => ({ url: `${base}${p}`, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.7 }))

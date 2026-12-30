@@ -10,6 +10,15 @@ import WishlistButton from '../../../../components/WishlistButton'
 
 export const revalidate = 3600
 
+export async function generateStaticParams() {
+  try {
+    const products = await getPublishedProducts()
+    return products.map((p) => ({ slug: p.slug })).filter((p) => Boolean(p.slug))
+  } catch {
+    return []
+  }
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const product = await getProductBySlug(slug)

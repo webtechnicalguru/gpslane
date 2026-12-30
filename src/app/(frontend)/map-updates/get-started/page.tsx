@@ -3,7 +3,7 @@ import MapUpdateRequestForm from '../request/RequestForm'
 import AiChat from '../../../../components/AiChat'
 import { getChatSettings } from '@/lib/storefront'
 
-export const revalidate = 60
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'GPS Map Updates — Free Compatibility Check | GPS Lane',

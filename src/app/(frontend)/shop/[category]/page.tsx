@@ -5,6 +5,15 @@ import ProductCard from '../../../../components/ProductCard'
 
 export const revalidate = 3600
 
+export async function generateStaticParams() {
+  try {
+    const cats = await getActiveCategories()
+    return cats.map((c: any) => ({ category: c.slug })).filter((c: any) => Boolean(c.category))
+  } catch {
+    return []
+  }
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params
   const cats = await getActiveCategories()

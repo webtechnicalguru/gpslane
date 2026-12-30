@@ -27,34 +27,42 @@ export async function syncInventory({ payload }: { payload: Payload }) {
   })
   const token = await cjToken()
   const results = { checked: 0, oos: 0, skipped: 0 }
-
-  for (const p of products.docs as any[]) {
-    let stock: number | null = null
+  const lookupStock = async (p: any): Promise<number | null> => {
     try {
       if (p.cjProductId && token) {
         const r = await fetch(`${CJ_BASE}/product/stock/queryByPid?pid=${p.cjProductId}`, { headers: { 'CJ-Access-Token': token } })
         const j: any = await r.json()
         const inv = j?.data?.[0]?.inventories ?? j?.data?.inventories ?? []
-        stock = Array.isArray(inv) ? inv.reduce((n: number, i: any) => n + (i.inventoryNum ?? i.totalInventoryNum ?? 0), 0) : null
-      } else if (p.eproloProductId) {
+        return Array.isArray(inv) ? inv.reduce((n: number, i: any) => n + (i.inventoryNum ?? i.totalInventoryNum ?? 0), 0) : null
+      }
+      if (p.eproloProductId) {
         const d: any = await eproloGet('getproduct.html', { id: p.eproloProductId, product_id: `gpslane-${p.eproloProductId}` })
         const pd = d?.data ?? d
-        stock = (pd?.variantlist ?? []).reduce((n: number, v: any) => n + (v.inventory_quantity ?? v.inventory ?? 0), 0) || null
+        return (pd?.variantlist ?? []).reduce((n: number, v: any) => n + (v.inventory_quantity ?? v.inventory ?? 0), 0) || null
       }
     } catch {
-      results.skipped++
-      continue
+      return null
     }
+    return null
+  }
 
-    if (stock == null) { results.skipped++; continue }
-    results.checked++
-    if (stock <= 0) {
-      const variants = await payload.find({ collection: 'product-variants', where: { product: { equals: p.id } }, limit: 20, depth: 0 })
-      for (const v of variants.docs as any[]) {
-        if (!(v.availability ?? []).every((a: any) => a.available === false)) {
-          const av = (v.availability ?? []).map((a: any) => ({ ...a, available: false }))
-          await payload.update({ collection: 'product-variants', id: v.id, data: { availability: av } as any })
-          results.oos++
+  const docs = products.docs as any[]
+  const batchSize = 5
+  for (let i = 0; i < docs.length; i += batchSize) {
+    const batch = docs.slice(i, i + batchSize)
+    const stocks = await Promise.all(batch.map((p) => lookupStock(p)))
+    for (const [index, p] of batch.entries()) {
+      const stock = stocks[index]
+      if (stock == null) { results.skipped++; continue }
+      results.checked++
+      if (stock <= 0) {
+        const variants = await payload.find({ collection: 'product-variants', where: { product: { equals: p.id } }, limit: 20, depth: 0 })
+        for (const v of variants.docs as any[]) {
+          if (!(v.availability ?? []).every((a: any) => a.available === false)) {
+            const av = (v.availability ?? []).map((a: any) => ({ ...a, available: false }))
+            await payload.update({ collection: 'product-variants', id: v.id, data: { availability: av } as any })
+            results.oos++
+          }
         }
       }
     }

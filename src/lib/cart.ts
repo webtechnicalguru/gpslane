@@ -12,7 +12,7 @@ export type CartItem = {
   imageUrl?: string | null
 }
 
-const KEY = 'gpslane-cart'
+const KEY = 'gpslane-cart-v2'
 
 export function getCart(): CartItem[] {
   if (typeof window === 'undefined') return []

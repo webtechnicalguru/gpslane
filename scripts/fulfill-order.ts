@@ -18,7 +18,7 @@ const DRY = process.argv.includes('--dry')
 const orderNumber = process.argv.find((a) => /^GPS-/.test(a) || /^\d+$/.test(a))
 
 let token: string | null = null
-async function cj(path: string, body?: any) {
+async function cjToken() {
   if (!token) {
     const r = await fetch(`${B}/authentication/getAccessToken`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -26,10 +26,19 @@ async function cj(path: string, body?: any) {
     })
     token = (await r.json())?.data?.accessToken
   }
+  return token!
+}
+async function cj(path: string, body?: any) {
   const res = await fetch(`${B}${path}`, {
     method: 'POST',
-    headers: { 'CJ-Access-Token': token!, 'Content-Type': 'application/json' },
+    headers: { 'CJ-Access-Token': await cjToken(), 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+  })
+  return res.json() as Promise<any>
+}
+async function cjGet(path: string) {
+  const res = await fetch(`${B}${path}`, {
+    headers: { 'CJ-Access-Token': await cjToken() },
   })
   return res.json() as Promise<any>
 }
@@ -50,27 +59,47 @@ async function main() {
   if (order.supplierOrderId) { console.error('already forwarded:', order.supplierOrderId); process.exit(1) }
 
   // resolve supplier mappings per item
-  const cjItems: { vid: string; quantity: number; logisticName?: string }[] = []
+  const cjItems: {
+    pid: string
+    vid: string
+    quantity: number
+    logisticName?: string
+    liveStock?: Record<string, number>
+  }[] = []
   const eproloItems: { sku?: string; name: string; qty: number }[] = []
   const manualItems: string[] = []
   for (const item of order.items ?? []) {
+    const variantId = typeof item.variant === 'object' ? item.variant?.id : item.variant
     const sp = await payload.find({
       collection: 'supplier-products',
-      where: { variant: { equals: item.variant } },
+      where: { variant: { equals: variantId } },
       limit: 1, depth: 2, overrideAccess: true,
     })
     const mapping: any = sp.docs[0]
     if (!mapping?.supplierVariantId) { manualItems.push(`${item.name} (no supplier vid)`); continue }
-    const supplierSlug = typeof mapping.supplier === 'object' ? mapping.supplier?.slug : null
-    if (supplierSlug === 'eprolo') {
+    const supplierCode = typeof mapping.supplier === 'object'
+      ? (mapping.supplier?.code ?? mapping.supplier?.providerType)
+      : null
+    if (supplierCode === 'eprolo') {
       eproloItems.push({ sku: mapping.supplierSku, name: item.name, qty: item.quantity ?? 1 })
       continue
     }
+    if (supplierCode !== 'cjdropshipping') {
+      manualItems.push(`${item.name} (unsupported supplier ${supplierCode ?? 'unknown'})`)
+      continue
+    }
     // pick logistic name from variant availability for destination country
-    const variant = typeof item.variant === 'object' ? item.variant : null
+    const variant = typeof item.variant === 'object'
+      ? item.variant
+      : await payload.findByID({ collection: 'product-variants', id: variantId, depth: 0, overrideAccess: true }).catch(() => null)
     const destCountry = order.shippingAddress?.country === 'Canada' ? 'CA' : 'US'
     const avail = (variant?.availability ?? []).find((a: any) => a.country === destCountry)
-    cjItems.push({ vid: String(mapping.supplierVariantId), quantity: item.quantity ?? 1, logisticName: avail?.serviceName })
+    cjItems.push({
+      pid: String(mapping.supplierProductId),
+      vid: String(mapping.supplierVariantId),
+      quantity: item.quantity ?? 1,
+      logisticName: avail?.serviceName,
+    })
   }
 
   console.log(`Order ${order.orderNumber} — ${cjItems.length} CJ item(s), ${manualItems.length} manual`)
@@ -80,18 +109,77 @@ async function main() {
   if (!cjItems.length && !eproloItems.length) process.exit(0)
 
   const dest = order.shippingAddress?.country === 'Canada' ? 'CA' : 'US'
+  let logisticName: string | undefined
+  let fromCountryCode = 'CN'
+  if (cjItems.length) {
+    const products = cjItems.map((i) => ({ vid: i.vid, quantity: i.quantity }))
+    for (const item of cjItems) {
+      const inv = await cjGet(`/product/stock/getInventoryByPid?pid=${encodeURIComponent(item.pid)}`)
+      if (inv?.code !== 200 || !inv?.data) {
+        console.error(`CJ inventory lookup failed for ${item.pid}: ${inv?.message ?? inv?.code ?? 'empty response'} — not forwarding`)
+        process.exit(1)
+      }
+      const variantInv = (inv.data.variantInventories ?? []).find((v: any) => String(v.vid) === item.vid)
+      const stockRows = variantInv?.inventory ?? inv.data.inventories ?? []
+      item.liveStock = {}
+      for (const row of stockRows) {
+        const country = String(row.countryCode ?? '').toUpperCase()
+        if (!country) continue
+        const total = Number(row.totalInventory ?? row.totalInventoryNum ?? 0) || Number(row.cjInventory ?? 0) + Number(row.factoryInventory ?? 0)
+        item.liveStock[country] = (item.liveStock[country] ?? 0) + (Number.isFinite(total) ? total : 0)
+      }
+    }
+    const originPreference = [...new Set([dest, 'CN', 'US'])]
+    const sharedOrigin = originPreference.find((origin) =>
+      cjItems.every((item) => Number(item.liveStock?.[origin] ?? 0) >= item.quantity),
+    )
+    if (!sharedOrigin) {
+      console.error('CJ items do not share one sufficiently stocked warehouse country — not forwarding automatically')
+      console.error('stock by item:', cjItems.map((i) => ({ vid: i.vid, quantity: i.quantity, stock: i.liveStock })))
+      process.exit(1)
+    }
+    fromCountryCode = sharedOrigin
+
+    const freightRes = await cj('/logistic/freightCalculate', {
+      startCountryCode: fromCountryCode,
+      endCountryCode: dest,
+      products,
+    })
+    const freightList = Array.isArray(freightRes?.data)
+      ? freightRes.data
+      : (freightRes?.data?.logisticPriceList ?? freightRes?.data?.resultList ?? [])
+    const validFreight = (Array.isArray(freightList) ? freightList : [])
+      .filter((f: any) => (f.logisticName ?? f.logisticsName) && Number(f.logisticPrice ?? f.totalPostageFee) > 0 && !f.error)
+      .sort((a: any, b: any) => Number(a.logisticPrice ?? a.totalPostageFee) - Number(b.logisticPrice ?? b.totalPostageFee))
+    const preferred = cjItems[0].logisticName
+    const selected = validFreight.find((f: any) => (f.logisticName ?? f.logisticsName) === preferred) ?? validFreight[0]
+    logisticName = selected?.logisticName ?? selected?.logisticsName ?? preferred
+    if (!logisticName) {
+      console.error('CJ returned no usable shipping service for this order — not forwarding')
+      process.exit(1)
+    }
+    if (selected) {
+      console.log(`CJ route ${fromCountryCode}->${dest}: ${logisticName} ($${Number(selected.logisticPrice ?? selected.totalPostageFee).toFixed(2)}, ${selected.logisticAging ?? selected.aging ?? 'eta unknown'} days)`)
+    } else {
+      console.log(`CJ route ${fromCountryCode}->${dest}: fallback stored service ${logisticName}`)
+    }
+  }
+
   const body = {
     orderNumber: order.orderNumber,
     shippingCountryCode: dest,
     shippingCustomerName: order.customerName,
     shippingPhone: order.customerPhone ?? '',
-    shippingAddress: [order.shippingAddress?.line1, order.shippingAddress?.line2].filter(Boolean).join(' '),
+    shippingAddress: order.shippingAddress?.line1 ?? '',
+    shippingAddress2: order.shippingAddress?.line2 ?? '',
     shippingCity: order.shippingAddress?.city ?? '',
     shippingProvince: order.shippingAddress?.state ?? '',
-    shippingPostCode: order.shippingAddress?.postalCode ?? '',
+    shippingZip: order.shippingAddress?.postalCode ?? '',
     shippingCountry: dest === 'CA' ? 'Canada' : 'United States',
     email: order.customerEmail,
-    logisticName: cjItems[0].logisticName ?? undefined,
+    payType: 3,
+    logisticName,
+    fromCountryCode,
     products: cjItems.map((i) => ({ vid: i.vid, quantity: i.quantity })),
     remark: `GPSLane storefront order ${order.orderNumber}`,
   }

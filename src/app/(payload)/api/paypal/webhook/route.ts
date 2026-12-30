@@ -1,4 +1,5 @@
 import { getPayloadClient } from '../../../../../lib/storefront'
+import { notifyOwnerOfOrder } from '../../../../../lib/notify'
 
 const PAYPAL_API = process.env.PAYPAL_ENV === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com'
 
@@ -73,6 +74,7 @@ export async function POST(req: Request) {
           overrideAccess: true,
           data: { status: 'paid', paidAt: new Date().toISOString(), paypalCaptureId: captureId ?? order.paypalCaptureId },
         })
+        await notifyOwnerOfOrder({ payload, order })
       }
     } catch {
       return new Response('processing error', { status: 500 })

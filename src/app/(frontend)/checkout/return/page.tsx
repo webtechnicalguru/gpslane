@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getPayloadClient } from '../../../../lib/storefront'
 import { paypalCaptureOrder } from '../../../../lib/paypal'
+import { notifyOwnerOfOrder } from '../../../../lib/notify'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Order Confirmation | GPS Lane', robots: { index: false } }
@@ -21,6 +22,7 @@ export default async function CheckoutReturnPage({ searchParams }: { searchParam
             collection: 'orders', id: order.id, overrideAccess: true,
             data: { status: 'paid', paidAt: new Date().toISOString(), paypalCaptureId: cap.captureId },
           })
+          await notifyOwnerOfOrder({ payload, order })
           try {
             const rows = (order.items ?? []).map((i: any) =>
               `<tr><td style="padding:8px 0;border-bottom:1px solid #eee">${i.name}</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:center">${i.quantity}</td><td style="padding:8px 0;border-bottom:1px solid #eee;text-align:right">$${((i.unitPriceCents * i.quantity) / 100).toFixed(2)}</td></tr>`,

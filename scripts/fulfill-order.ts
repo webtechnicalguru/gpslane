@@ -149,7 +149,10 @@ async function main() {
       ? freightRes.data
       : (freightRes?.data?.logisticPriceList ?? freightRes?.data?.resultList ?? [])
     const validFreight = (Array.isArray(freightList) ? freightList : [])
-      .filter((f: any) => (f.logisticName ?? f.logisticsName) && Number(f.logisticPrice ?? f.totalPostageFee) > 0 && !f.error)
+      .filter((f: any) => {
+        const rawPrice = f.logisticPrice ?? f.totalPostageFee
+        return (f.logisticName ?? f.logisticsName) && rawPrice !== undefined && rawPrice !== null && rawPrice !== '' && Number(rawPrice) >= 0 && !f.error
+      })
       .sort((a: any, b: any) => Number(a.logisticPrice ?? a.totalPostageFee) - Number(b.logisticPrice ?? b.totalPostageFee))
     const preferred = cjItems[0].logisticName
     const selected = validFreight.find((f: any) => (f.logisticName ?? f.logisticsName) === preferred) ?? validFreight[0]

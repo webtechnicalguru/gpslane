@@ -103,6 +103,10 @@ export function availabilityFor(variant: any, country: 'US' | 'CA') {
   return (variant?.availability ?? []).find((a: any) => a.country === country && a.available)
 }
 
+export function availabilityRecordFor(variant: any, country: 'US' | 'CA') {
+  return (variant?.availability ?? []).find((a: any) => a.country === country)
+}
+
 /**
  * Final sale price: supplier price (already margin-adjusted) + supplier shipping folded in.
  * Shipping is never shown separately — customer sees "Free Shipping".
@@ -110,7 +114,7 @@ export function availabilityFor(variant: any, country: 'US' | 'CA') {
 export function salePriceFor(variant: any, currency: 'usd' | 'cad', country: 'US' | 'CA') {
   const base = priceFor(variant, currency) ?? priceFor(variant, 'usd')
   if (base == null) return null
-  const ship = availabilityFor(variant, country)?.shippingCostCents ?? 0
+  const ship = availabilityRecordFor(variant, country)?.shippingCostCents ?? 0
   return base + ship / 100
 }
 

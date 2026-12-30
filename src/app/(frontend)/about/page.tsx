@@ -47,8 +47,8 @@ export default function AboutPage() {
       </ul>
       <p className="muted">
         Our business model is simple — we source quality GPS units from verified suppliers and
-        provide full customer service under the <strong>GPS Lane</strong> brand. Registered office:
-        House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India. GPS Lane is
+        provide full customer service under the <strong>GPS Lane</strong> brand. Office address:
+        C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India. GPS Lane is
         an online store and does not operate a walk-in retail location.
       </p>
 

@@ -51,7 +51,7 @@ export default async function HomePage() {
       name: 'GPS Lane', legalName: 'Hexkey Infotech Private Limited', url: site, logo: `${site}/logo-gpslane.png`,
       telephone: '+1-844-966-7866', email: 'info@gpslane.com',
       identifier: { '@type': 'PropertyValue', name: 'Corporate Identification Number', value: 'U72900PB2019PTC049013' },
-      address: { '@type': 'PostalAddress', streetAddress: 'House No 1001, Phase 4, Sector 59', addressLocality: 'S.A.S. Nagar, Mohali', addressRegion: 'Punjab', postalCode: '160059', addressCountry: 'IN' },
+      address: { '@type': 'PostalAddress', streetAddress: 'C201-202, Platina Tower, Phase 8B, Sector 74', addressLocality: 'Mohali', addressRegion: 'Punjab', postalCode: '140307', addressCountry: 'IN' },
     },
     {
       '@context': 'https://schema.org', '@type': 'WebSite',
@@ -64,7 +64,7 @@ export default async function HomePage() {
       telephone: '+1-844-966-7866', email: 'info@gpslane.com',
       identifier: { '@type': 'PropertyValue', name: 'Corporate Identification Number', value: 'U72900PB2019PTC049013' },
       priceRange: '$',
-      address: { '@type': 'PostalAddress', streetAddress: 'House No 1001, Phase 4, Sector 59', addressLocality: 'S.A.S. Nagar, Mohali', addressRegion: 'Punjab', postalCode: '160059', addressCountry: 'IN' },
+      address: { '@type': 'PostalAddress', streetAddress: 'C201-202, Platina Tower, Phase 8B, Sector 74', addressLocality: 'Mohali', addressRegion: 'Punjab', postalCode: '140307', addressCountry: 'IN' },
       areaServed: ['United States', 'Canada'],
       sameAs: [],
     },

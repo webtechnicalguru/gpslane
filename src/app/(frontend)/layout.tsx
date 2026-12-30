@@ -90,10 +90,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               },
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: 'House No 1001, Phase 4, Sector 59',
-                addressLocality: 'S.A.S. Nagar, Mohali',
+                streetAddress: 'C201-202, Platina Tower, Phase 8B, Sector 74',
+                addressLocality: 'Mohali',
                 addressRegion: 'Punjab',
-                postalCode: '160059',
+                postalCode: '140307',
                 addressCountry: 'IN',
               },
             }),

@@ -8,7 +8,7 @@ export const metadata = {
 const SECTIONS: [string, string[]][] = [
   ['1. Who We Are', [
     'GPS Lane is an independent GPS navigation brand operated by Hexkey Infotech Private Limited, a private limited company registered in India, providing GPS devices and map update services to customers in the United States and Canada.',
-    'Legal operator: Hexkey Infotech Private Limited · CIN: U72900PB2019PTC049013 · Registered office: House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India. Contact: info@gpslane.com · +1 (844) 966-7866',
+    'Legal operator: Hexkey Infotech Private Limited · CIN: U72900PB2019PTC049013 · Office address: C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India. Contact: info@gpslane.com · +1 (844) 966-7866',
   ]],
   ['2. Information We Collect', [
     'Personal Information: full name, email address, phone number, shipping and billing address, GPS model or device details (when requesting map updates).',
@@ -79,8 +79,8 @@ export default function PrivacyPage() {
       ))}
       <div className="notice">
         <strong>📞 Contact Us:</strong> Email <a href="mailto:info@gpslane.com">info@gpslane.com</a> ·
-        Toll-Free (USA &amp; Canada) <strong>+1 (844) 966-7866</strong> · Registered Office: Hexkey Infotech Private Limited,
-        House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India
+        Toll-Free (USA &amp; Canada) <strong>+1 (844) 966-7866</strong> · Office Address: Hexkey Infotech Private Limited,
+        C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India
       </div>
     </div>
   )

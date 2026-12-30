@@ -57,7 +57,7 @@ export default function SiteFooter() {
             <div><span>📞</span><a href="tel:+18449667866" className="tel-link">+1 (844) 966-7866</a><small>Toll-free USA &amp; Canada</small></div>
             <div><span>📧</span><a href="mailto:info@gpslane.com">info@gpslane.com</a><small>Reply within 24h</small></div>
             <div><span>💬</span><span>Live chat on every page</span><small>Green widget, bottom-right</small></div>
-            <div><span>📍</span><span>Operated by Hexkey Infotech Private Limited</span><small>House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India</small></div>
+            <div><span>📍</span><span>Operated by Hexkey Infotech Private Limited</span><small>C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India</small></div>
             <div><span>🕐</span><span>Mon–Sat: 9 AM – 7 PM PT</span><small>Sunday closed</small></div>
           </div>
         </div>

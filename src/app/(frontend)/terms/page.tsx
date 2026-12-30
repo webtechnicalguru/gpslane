@@ -8,7 +8,7 @@ export const metadata = {
 const SECTIONS: [string, string[]][] = [
   ['1. About GPS Lane', [
     'GPS Lane ("we", "our", "us") is an independent GPS navigation brand operated by Hexkey Infotech Private Limited, a private limited company registered in India, offering GPS devices and map update services for customers in the United States and Canada.',
-    'Legal Operator: Hexkey Infotech Private Limited · CIN: U72900PB2019PTC049013 · Registered Office: House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India · Email: info@gpslane.com · Phone: +1 (844) 966-7866',
+    'Legal Operator: Hexkey Infotech Private Limited · CIN: U72900PB2019PTC049013 · Office Address: C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India · Email: info@gpslane.com · Phone: +1 (844) 966-7866',
   ]],
   ['2. Use of This Website', [
     'By using GPS Lane.com, you agree to use the website lawfully and responsibly. You agree not to engage in fraudulent, harmful, or unlawful activities; attempt to access restricted areas or interfere with website security; or copy, modify, or distribute any content without written permission.',
@@ -49,7 +49,7 @@ const SECTIONS: [string, string[]][] = [
     'These Terms & Conditions are governed by and interpreted in accordance with the laws of India. Any disputes arising from these terms will fall under the jurisdiction of the courts in Mohali, Punjab, India, without prejudice to non-waivable consumer rights. However, GPS Lane remains committed to resolving all customer issues through fair communication before any formal proceedings.',
   ]],
   ['12. Contact Information', [
-    'Email: info@gpslane.com · Toll-Free (USA & Canada): +1 (844) 966-7866 · Registered Office: House No 1001, Phase 4, Sector 59, S.A.S. Nagar, Mohali, Punjab 160059, India',
+    'Email: info@gpslane.com · Toll-Free (USA & Canada): +1 (844) 966-7866 · Office Address: C201-202, Platina Tower, Phase 8B, Sector 74, Mohali, Punjab 140307, India',
   ]],
   ['13. Updates to These Terms', [
     'GPS Lane reserves the right to modify or update these Terms & Conditions at any time without prior notice. Changes take effect immediately upon posting to this page. We encourage you to review this page periodically.',

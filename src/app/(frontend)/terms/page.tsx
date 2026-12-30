@@ -24,7 +24,7 @@ const SECTIONS: [string, string[]][] = [
     'We do not charge recurring fees, subscriptions, or hidden costs. All transactions are encrypted through PayPal\u2019s secure checkout system.',
   ]],
   ['5. Shipping & Fulfillment', [
-    'GPS Lane ships orders to the USA and Canada only. Processing time: 2–5 business days. Shipping time: 10–20 business days. Tracking provided once shipped. Shipping cost is shown per product and destination before purchase.',
+    'GPS Lane ships orders to the USA and Canada only. Processing time: 2–5 business days. Product-specific supplier transit time is shown before purchase and is currently about 4–12 business days for most products. Tracking provided once shipped. Shipping is included in the displayed product price.',
     'All GPS products are shipped from verified international suppliers, and all customer service is managed by GPS Lane directly. Please refer to our Shipping & Returns Policy for more details.',
   ]],
   ['6. Returns, Refunds & Cancellations', [

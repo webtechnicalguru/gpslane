@@ -15,7 +15,7 @@ const SECTIONS: [string, string[]][] = [
   ]],
   ['Product Sourcing Transparency', [
     'All GPS Lane GPS devices and accessories are fulfilled through verified global suppliers, including select partners on AliExpress and other reputable marketplaces. We do not maintain warehouses in the USA or Canada — orders are shipped directly from our fulfillment partners to your address via standard international carriers.',
-    'Key points: orders processed within 2–5 business days; delivery time 10–20 business days (USA & Canada); tracking details provided for every shipment. For full details, visit our Shipping & Returns Policy.',
+    'Key points: orders processed within 2–5 business days; product-specific supplier transit is currently about 4–12 business days for most USA & Canada products; tracking details provided for every shipment. For full details, visit our Shipping & Returns Policy.',
   ]],
   ['Payments and Pricing', [
     'All transactions on GPS Lane.com are processed securely via PayPal. We never store your credit card or banking information. Our pricing is transparent — one-time fees with no hidden costs or recurring subscriptions. All prices are displayed in U.S. Dollars (USD).',

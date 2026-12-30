@@ -19,14 +19,14 @@ const SECTIONS: [string, string[]][] = [
   ]],
   ['🚚 Delivery Timeframes', [
     'All GPS devices are shipped directly from our verified international suppliers.',
-    'Typical delivery times: 10–20 business days for both the USA and Canada (after processing).',
+    'Typical supplier transit times are shown on each product page — currently about 4–12 business days for most USA and Canada products after dispatch.',
     'Shipping time may vary depending on your location, local customs, and courier schedules. GPS Lane is not responsible for delays caused by postal carriers, customs clearance, or uncontrollable circumstances.',
   ]],
   ['📦 Tracking Your Order', [
     'Every shipment comes with an official tracking number. After dispatch you\u2019ll receive a confirmation email containing the courier name, tracking link, and estimated delivery date.',
   ]],
   ['💵 Shipping Cost', [
-    'The shipping cost for each product and destination is shown on the product page before you buy — USA and Canada are priced separately. If an expedited option becomes available it will be displayed at checkout.',
+    'Shipping is included in the displayed product price for USA and Canada delivery. There is no separate shipping fee added at checkout.',
   ]],
   ['🧾 Customs, Duties & Taxes', [
     'For customers in the USA and Canada, most shipments are duty-free. In rare cases, import duties or taxes may apply depending on your region\u2019s laws — these are the responsibility of the buyer. GPS Lane will assist with documentation if needed.',

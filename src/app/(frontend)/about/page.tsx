@@ -89,7 +89,7 @@ export default function AboutPage() {
       <h3>📡 2. GPS Devices</h3>
       <p className="muted">
         GPS Lane offers <strong>navigation devices</strong> for car owners, truck drivers, and
-        delivery services. Each unit is tested, easy to use, and comes with free shipping guidance,
+        delivery services. Each unit is tested, easy to use, and comes with free included shipping,
         secure PayPal payment, and reliable after-sales service.{' '}
         <Link href="/shop">Browse devices →</Link>
       </p>
@@ -122,7 +122,8 @@ export default function AboutPage() {
       <p className="muted">
         All GPS units are shipped from our verified international suppliers and delivered to
         customers in the <strong>USA and Canada</strong>. Processing takes 2–5 business days and
-        delivery typically 10–20 business days, with tracking provided for every order.
+        product-specific supplier transit is currently about 4–12 business days for most products,
+        with tracking provided for every order.
         See our <Link href="/shipping-and-returns">Shipping &amp; Returns Policy</Link> for details.
       </p>
 

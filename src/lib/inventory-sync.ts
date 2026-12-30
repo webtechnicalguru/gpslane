@@ -31,7 +31,7 @@ export async function syncInventory({ payload }: { payload: Payload }) {
     where: { status: { equals: 'published' } },
   })
   const token = await cjToken()
-  const results = { checked: 0, oos: 0, skipped: 0, supplierRowsUpdated: 0, highPriceBlocked: 0 }
+  const results = { checked: 0, oos: 0, skipped: 0, supplierRowsUpdated: 0, highSupplierCostBlocked: 0 }
   const lookupStock = async (p: any): Promise<StockLookup | null> => {
     try {
       if (p.cjProductId && token) {
@@ -76,14 +76,18 @@ export async function syncInventory({ payload }: { payload: Payload }) {
       if (stock == null) { results.skipped++; continue }
       results.checked++
       const variants = await payload.find({ collection: 'product-variants', where: { product: { equals: p.id } }, limit: 20, depth: 0 })
+      const supplierRows = new Map<number, any>()
+      for (const v of variants.docs as any[]) {
+        const mapping = await payload.find({
+          collection: 'supplier-products',
+          where: { variant: { equals: v.id } },
+          limit: 1, depth: 0,
+        })
+        if (mapping.docs[0]) supplierRows.set(v.id, mapping.docs[0])
+      }
       if (p.cjProductId && stock.byCountry) {
         for (const v of variants.docs as any[]) {
-          const mapping = await payload.find({
-            collection: 'supplier-products',
-            where: { and: [{ variant: { equals: v.id } }, { supplierProductId: { equals: p.cjProductId } }] },
-            limit: 1, depth: 0,
-          })
-          const row = mapping.docs[0] as any
+          const row = supplierRows.get(v.id)
           if (!row) continue
           await payload.update({
             collection: 'supplier-products', id: row.id,
@@ -100,11 +104,10 @@ export async function syncInventory({ payload }: { payload: Payload }) {
         }
       }
       for (const v of variants.docs as any[]) {
-        const usdPrice = (v.prices ?? []).find((x: any) => x.currency === 'usd')?.priceCents ?? 0
-        const usAvailability = (v.availability ?? []).find((a: any) => a.country === 'US')
-        const highPriceBlocked = usdPrice + (usAvailability?.shippingCostCents ?? 0) >= 10000
-        if (highPriceBlocked) results.highPriceBlocked++
-        if (stock.total <= 0 || highPriceBlocked) {
+        const supplierCostCents = Number(supplierRows.get(v.id)?.unitCostCents ?? 0)
+        const highSupplierCostBlocked = supplierCostCents > 10000
+        if (highSupplierCostBlocked) results.highSupplierCostBlocked++
+        if (stock.total <= 0 || highSupplierCostBlocked) {
           if (!(v.availability ?? []).every((a: any) => a.available === false)) {
             const av = (v.availability ?? []).map((a: any) => ({ ...a, available: false }))
             await payload.update({ collection: 'product-variants', id: v.id, data: { availability: av } as any })

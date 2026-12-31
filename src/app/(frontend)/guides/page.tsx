@@ -9,6 +9,11 @@ export const metadata = {
 
 const GUIDES = [
   {
+    href: '/guides/garmin-map-update-failed',
+    title: 'Garmin Map Update Failed?',
+    desc: 'Recover stuck Wi-Fi and Garmin Express updates, fix copying-files errors, clear bad downloads, and solve storage failures.',
+  },
+  {
     href: '/guides/tomtom-map-update-failed',
     title: 'TomTom Map Update Failed?',
     desc: 'Recover stuck Wi-Fi and MyDrive Connect updates, clear broken downloads correctly, fix missing maps, and solve storage limits.',

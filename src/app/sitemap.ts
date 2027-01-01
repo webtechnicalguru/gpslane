@@ -18,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/guides/offline-gps-navigation', '/guides/garmin-drive-52-map-update',
     '/guides/garmin-drivesmart-66-map-update', '/guides/garmin-drivesmart-65-map-update',
     '/guides/tomtom-map-update-failed', '/guides/garmin-map-update-failed',
+    '/guides/update-tomtom-maps-without-computer',
     '/map-updates', '/map-updates/request', '/map-updates/eligibility',
     '/how-to-update-gps-maps-diy-guide',
   ].map((p) => ({ url: `${base}${p}`, changeFrequency: 'weekly' as const, priority: p === '' ? 1 : 0.7 }))

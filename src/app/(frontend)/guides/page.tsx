@@ -9,6 +9,11 @@ export const metadata = {
 
 const GUIDES = [
   {
+    href: '/guides/update-tomtom-maps-without-computer',
+    title: 'Update TomTom Maps Without a Computer',
+    desc: 'The exact Wi-Fi update process, compatible TomTom models, hotspot limits, storage fixes, and when a computer is still part of recovery.',
+  },
+  {
     href: '/guides/garmin-map-update-failed',
     title: 'Garmin Map Update Failed?',
     desc: 'Recover stuck Wi-Fi and Garmin Express updates, fix copying-files errors, clear bad downloads, and solve storage failures.',

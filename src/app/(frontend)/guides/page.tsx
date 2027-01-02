@@ -9,6 +9,11 @@ export const metadata = {
 
 const GUIDES = [
   {
+    href: '/guides/sat-nav-with-lane-guidance',
+    title: 'Sat Nav With Lane Guidance',
+    desc: 'What lane assist, junction view and moving lane guidance really do — plus the models, map regions and limits that matter before buying.',
+  },
+  {
     href: '/guides/update-tomtom-maps-without-computer',
     title: 'Update TomTom Maps Without a Computer',
     desc: 'The exact Wi-Fi update process, compatible TomTom models, hotspot limits, storage fixes, and when a computer is still part of recovery.',

@@ -9,6 +9,11 @@ export const metadata = {
 
 const GUIDES = [
   {
+    href: '/guides/gps-adapter-for-car',
+    title: 'GPS Adapter for Car',
+    desc: 'Choose the right 12V power adapter, charging cable, USB connector, or traffic antenna cable — without damaging compatibility.',
+  },
+  {
     href: '/guides/sat-nav-with-lane-guidance',
     title: 'Sat Nav With Lane Guidance',
     desc: 'What lane assist, junction view and moving lane guidance really do — plus the models, map regions and limits that matter before buying.',
